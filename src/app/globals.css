@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
+/* ========================================
+   ADIEU 2025 - Ritual Dark Mode Design System
+   ======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Phase 1: Snake/Regret (입력) */
+  --snake-blue: #607D8B;
+  --snake-dark: #37474F;
+  
+  /* Phase 2: Fire/Transition (연소) */
+  --fire-orange: #FF4500;
+  --fire-yellow: #FFD700;
+  --ember-red: #FF6B35;
+  
+  /* Phase 3: Completion (완료) */
+  --ash-grey: #9E9E9E;
+  --gold: #CD7F32;
+  
+  /* Base */
+  --bg-dark: #0a0a0a;
+  --bg-ritual: #121212;
+  --text-primary: #FAFAFA;
+  --text-secondary: #9E9E9E;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-snake-blue: var(--snake-blue);
+  --color-snake-dark: var(--snake-dark);
+  --color-fire-orange: var(--fire-orange);
+  --color-fire-yellow: var(--fire-yellow);
+  --color-ember-red: var(--ember-red);
+  --color-ash-grey: var(--ash-grey);
+  --color-gold: var(--gold);
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-ritual: var(--bg-ritual);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-ritual);
+  color: var(--text-primary);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Paper texture for cards */
+.paper-texture {
+  background: linear-gradient(135deg, #FFF8E7 0%, #F5E6D3 100%);
+  position: relative;
+}
+
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Ember particle animation */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(10px) scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(-5px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.ember-particle {
+  animation: float-up linear infinite;
+}
+
+/* Fire glow effect */
+.fire-glow {
+  box-shadow: 
+    0 0 20px rgba(255, 69, 0, 0.4),
+    0 0 40px rgba(255, 69, 0, 0.2),
+    0 0 60px rgba(255, 107, 53, 0.1);
+}
+
+/* Handwriting style text */
+.handwriting {
+  font-family: 'Nanum Pen Script', cursive;
+  line-height: 1.8;
+}
+
+/* Traditional serif for headings */
+.font-ritual {
+  font-family: 'Noto Serif KR', serif;
+}
+
+/* Button base styles */
+.btn-primary {
+  background: linear-gradient(135deg, var(--fire-orange) 0%, var(--ember-red) 100%);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 69, 0, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 69, 0, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--snake-blue);
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--snake-blue);
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(96, 125, 139, 0.1);
+}
+
+/* Certificate styling */
+.certificate {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  border: 2px solid var(--gold);
+  border-radius: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Scroll disable during burn */
+.no-scroll {
+  overflow: hidden;
+  height: 100dvh;
 }
